@@ -141,3 +141,7 @@ Además el bot posee **auto-recuperación** en el caso de que tu Driver de cach�
 * `requirements.txt` - Lista los paquetes de Python necesarios.
 * `.gitignore` - Archivos ignorados (evita subir `.env` y `config.json`).
 * `README.md` - Instrucciones de uso.
+
+---
+
+Desarrollado por JSoza
