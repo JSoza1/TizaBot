@@ -1,4 +1,4 @@
-# TizaBot - Scraper de Trabajos Docentes (APD)
+# 🤖 TizaBot - Scraper de Trabajos Docentes
 
 Este script automatizado utiliza **Python** y **Selenium** para extraer ofertas de la web de Actos Públicos Digitales, filtrando automáticamente por múltiples distritos, cargos y estados.  
 Su objetivo principal es identificar vacantes activas de forma desatendida y **notificarlas automáticamente por Telegram** para facilitar un rápido registro.
