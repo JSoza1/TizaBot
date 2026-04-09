@@ -1,0 +1,57 @@
+name: TizaBot
+
+# "on" (que literalmente se traduce como "sobre" o "encendido") define los "gatillos" o eventos.
+# Le dice a GitHub: "Despierta y ejecuta este código CUANDO suceda lo siguiente:"
+on:
+  # schedule es una lista de temporizadores.
+  schedule:
+    # Ejecuta automáticamente usando un temporizador (sintaxis cron).
+    # Este cron significa: arrancar exactamente en el minuto 0, cada 4 horas. (Horario UTC)
+    - cron: '0 */4 * * *'
+  
+  # workflow_dispatch: permite que aparezca un botón "Run workflow" en la web de GitHub 
+  workflow_dispatch:
+
+# jobs define las tareas o "trabajos" que se ejecutarán cuando se dispare el gatillo anterior.
+jobs:
+  run-bot:
+    # Usamos una máquina con la última versión de Ubuntu (Linux, que es liviana y arranca rápido).
+    runs-on: ubuntu-latest
+
+    #steps son los pasos que se ejecutarán en la máquina virtual.
+    steps:
+      # Paso 1: Descargar una copia de todo el código de tu repositorio en la máquina virtual.
+      # name es el nombre del paso (es personalizable)
+      - name: Bajar mi código
+      # actions/checkout@v4 es una acción de GitHub que permite descargar el código del repositorio.
+        uses: actions/checkout@v4
+
+      # Paso 2: Preparar el entorno instalando Python.
+      - name: Instalar Python 3.10
+      # actions/setup-python@v5 es una acción de GitHub que permite instalar Python en la máquina virtual.
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          # Optimización: Guardar en caché las librerías (como Telebot).
+          # Así instalará todo mucho más rápido las próximas veces sin descargarlo por internet de cero.
+          cache: 'pip' 
+
+      # Paso 3: Actualizar el instalador de librerías (pip) e instalar lo que está en requirements.txt.
+      - name: Instalar mis librerías requeridas
+      # run es un comando que se ejecuta en la máquina virtual.
+      # | es un carácter especial de YAML que indica que el siguiente bloque de texto es un bloque de código.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Paso 4: Configurar los datos de seguridad y arrancar el bot.
+      - name: Correr el recabador
+        # Pasamos de forma segura las contraseñas ("secretos") previamente guardadas en la web de GitHub.
+        # Esto evita exponer tokens en el código público.
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        
+        # Ejecutar el comando principal para arrancar el scraping y mandar los mensajes.
+        run: |
+          python main.py

@@ -1,0 +1,51 @@
+{
+    "headless": true,
+    "busquedas": [
+        {
+            "cargo": "PRECEPTOR (/PR)",
+            "estado": "PUBLICADA",
+            "distritos": [
+                "VICENTE LOPEZ",
+                "SAN ISIDRO",
+                "SAN FERNANDO"
+            ]
+        },
+        {
+            "cargo": "EFC",
+            "estado": "PUBLICADA",
+            "distritos": [
+                "VICENTE LOPEZ",
+                "SAN ISIDRO",
+                "SAN FERNANDO"
+            ]
+        },
+        {
+            "cargo": "CCD",
+            "estado": "PUBLICADA",
+            "distritos": [
+                "VICENTE LOPEZ",
+                "SAN ISIDRO",
+                "SAN FERNANDO"
+            ]
+        },
+        {
+            "cargo": "ZP",
+            "estado": "PUBLICADA",
+            "distritos": [
+                "VICENTE LOPEZ",
+                "SAN ISIDRO",
+                "SAN FERNANDO"
+            ]
+        },
+        {
+            "cargo": "PDO",
+            "estado": "PUBLICADA",
+            "distritos": [
+                "VICENTE LOPEZ",
+                "SAN ISIDRO",
+                "SAN FERNANDO"
+            ]
+        }
+
+    ]
+}

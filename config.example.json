@@ -1,0 +1,14 @@
+{
+    "headless": false,
+    "busquedas": [
+        {
+            "cargo": "PRECEPTOR (/PR)",
+            "estado": "PUBLICADA",
+            "distritos": [
+                "VICENTE LOPEZ",
+                "SAN ISIDRO",
+                "SAN FERNANDO"
+            ]
+        }
+    ]
+}
